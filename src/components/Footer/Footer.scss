@@ -1,0 +1,87 @@
+// Footer.scss
+.footer {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+        0 4px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+
+    @media (max-width: 576px) {
+        background: rgba(12, 28, 60, 0.94);
+    }
+
+    padding: 40px 60px 20px;
+    font-family: sans-serif;
+
+    &__inner {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 32px;
+        padding-bottom: 28px;
+        border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+    }
+
+    &__logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 8px;
+
+        span {
+            color: #5b9bd5;
+        }
+    }
+
+    &__brand p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+        max-width: 220px;
+        line-height: 1.6;
+    }
+
+    &__links,
+    &__contact {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        h4 {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.35);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        a,
+        span {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+
+    &__bottom {
+        padding-top: 18px;
+        text-align: center;
+
+        p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.25);
+        }
+    }
+}

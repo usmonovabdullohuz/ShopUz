@@ -1,0 +1,244 @@
+.rating-page {
+    padding: 20px 0 40px 0;
+
+    .rating-title {
+        color: #ffffff;
+        text-align: center;
+        font-size: 32px;
+        margin: 20px 0 40px 0;
+        font-family: sans-serif;
+        text-shadow: 0 0 10px rgba(241, 196, 15, 0.4); // Tilla rang nurlanish
+    }
+
+    .rating-badge {
+        color: #f1c40f !important; // Reyting matnini ajratib ko'rsatish
+    }
+}
+
+// Qidiruv va Saralash paneli stili (Barcha sahifalar bilan bir xil ierarxiya)
+.sect1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px 20px 40px;
+    gap: 20px;
+
+    .input__d {
+        width: 220px;
+
+        .input1 {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ffffff;
+            border-radius: 6px;
+            outline: none;
+            background: white;
+            color: black;
+
+            &::placeholder {
+                color: black;
+            }
+        }
+    }
+
+    .sort-select {
+        padding: 8px 12px;
+        border: 1px solid #ffffff;
+        border-radius: 6px;
+        cursor: pointer;
+        outline: none;
+        background: white;
+        color: #000;
+    }
+}
+
+// Mahsulotlar griddi va kartalari
+.products__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 0 40px;
+
+    @media (max-width: 1100px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 480px) {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+.product-item {
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    img {
+        width: 100%;
+        height: 220px;
+        object-fit: contain;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 17px;
+        color: #000;
+        margin: 0 0 8px 0;
+        font-family: sans-serif;
+    }
+
+    h2,
+    h3 {
+        font-size: 15px;
+        color: #000;
+        margin: 0 0 4px 0;
+        font-weight: bold;
+        font-family: sans-serif;
+    }
+
+    .price-box {
+        display: flex;
+        align-items: center;
+
+        .old-price {
+            color: #e5989b;
+            text-decoration: line-through;
+            margin: 0 6px 0 4px;
+        }
+    }
+}
+
+// Modal Oyna dizayni
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 900px;
+    border-radius: 16px;
+    padding: 40px;
+    display: flex;
+    gap: 40px;
+
+    .modal-left {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+
+        img {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+        }
+    }
+
+    .modal-right {
+        flex: 1.2;
+        display: flex;
+        flex-direction: column;
+        color: #000;
+
+        .modal-title {
+            font-size: 32px;
+            margin: 0 0 15px 0;
+            font-family: serif;
+            font-weight: bold;
+        }
+
+        .modal-desc-section {
+            margin-bottom: 20px;
+
+            .desc-heading {
+                font-size: 18px;
+                text-align: center;
+                font-family: serif;
+                font-weight: bold;
+            }
+
+            .desc-text {
+                font-size: 14px;
+                text-align: justify;
+                font-family: serif;
+                line-height: 1.4;
+            }
+        }
+
+        .modal-info-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            div {
+                font-size: 16px;
+                font-family: serif;
+            }
+
+            .modal-price-box {
+                display: flex;
+                gap: 6px;
+
+                .old-price {
+                    color: #e5989b;
+                    text-decoration: line-through;
+                }
+            }
+
+            .modal-rating-box {
+                display: flex;
+                align-items: center;
+
+                .star-icon {
+                    margin: 0 4px;
+                    color: #f1c40f;
+                }
+            }
+        }
+
+        .back-btn {
+            background-color: #e57368;
+            color: #fff;
+            border: none;
+            padding: 10px 0;
+            width: 100%;
+            max-width: 250px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            align-self: center;
+            margin-top: 15px;
+        }
+    }
+}
+
+.loading-text {
+    text-align: center;
+    color: #fff;
+    padding: 60px;
+    font-size: 18px;
+    width: 100%;
+    grid-column: 1/-1;
+}

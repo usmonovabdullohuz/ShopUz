@@ -1,0 +1,59 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  background: linear-gradient(180deg, #0B1220 0%, #0F1B33 50%, #070A12 100%);
+}
+
+.bg__rain {
+  position: absolute;
+  top: -100px;
+  width: 2px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(120,180,255,0.7),
+    transparent
+  );
+
+  border-radius: 50px;
+  animation: rain linear infinite;
+}
+
+.bg__light {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+
+  background: rgba(120, 200, 255, 0.8);
+  box-shadow:
+    0 0 10px rgba(120, 200, 255, 0.8),
+    0 0 20px rgba(120, 200, 255, 0.4);
+
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes rain {
+  from {
+    transform: translateY(-100px);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
